@@ -1,0 +1,58 @@
+{
+    "logLevel": "debug",
+    "logColors": true,
+
+    "cliHost": "127.0.0.1",
+    "cliPort": 17117,
+
+    "clustering": {
+        "enabled": true,
+        "forks": "auto"
+    },
+
+    "defaultPoolConfigs": {
+        "blockRefreshInterval": 1000,
+        "jobRebroadcastTimeout": 55,
+        "connectionTimeout": 600,
+        "emitInvalidBlockHashes": false,
+        "validateWorkerUsername": true,
+        "tcpProxyProtocol": false,
+        "banning": {
+            "enabled": true,
+            "time": 600,
+            "invalidPercent": 50,
+            "checkThreshold": 500,
+            "purgeInterval": 300
+        },
+        "redis": {
+            "host": "redis",
+            "port": 6379
+        }
+    },
+
+    "website": {
+        "enabled": true,
+        "host": "0.0.0.0",
+        "port": 8080,
+        "stratumHost": "0.0.0.0",
+        "stats": {
+            "updateInterval": 60,
+            "historicalRetention": 43200,
+            "hashrateWindow": 300
+        },
+        "adminCenter": {
+            "enabled": false,
+            "password": "CHANGE_THIS_PASSWORD"
+        }
+    },
+
+    "redis": {
+        "host": "redis",
+        "port": 6379
+    },
+
+    "switching": {},
+    "profitSwitch": {
+        "enabled": false
+    }
+}

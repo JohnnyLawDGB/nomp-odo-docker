@@ -1,11 +1,43 @@
+# Dependencies
 node_modules/
-.idea/
+
+# Config files with credentials (use .example versions)
+config.json
 pool_configs/*.json
-!pool_configs/litecoin_example.json
-!pool_configs/garlicoin.json
-docker-compose.yaml
-config/
-npm-debug.log
-/config.json
+!pool_configs/*.json.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+
+# Redis data
+dump.rdb
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private keys
+*.pem
+*.bin
+
+# Old files
 /private-key.pem
 /signature.bin
+DOCKER-README.md

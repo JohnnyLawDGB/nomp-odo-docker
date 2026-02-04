@@ -1,0 +1,50 @@
+{
+    "enabled": true,
+    "coin": "digibyte-odo.json",
+
+    "address": "YOUR_DGB_WALLET_ADDRESS",
+
+    "rewardRecipients": {},
+
+    "paymentProcessing": {
+        "enabled": false,
+        "paymentInterval": 600,
+        "minimumPayment": 10,
+        "daemon": {
+            "host": "host.docker.internal",
+            "port": 14022,
+            "user": "YOUR_RPC_USER",
+            "password": "YOUR_RPC_PASSWORD"
+        }
+    },
+
+    "ports": {
+        "3334": {
+            "diff": 0.5,
+            "varDiff": {
+                "minDiff": 0.1,
+                "maxDiff": 16,
+                "targetTime": 15,
+                "retargetTime": 90,
+                "variancePercent": 30
+            }
+        }
+    },
+
+    "daemons": [
+        {
+            "host": "host.docker.internal",
+            "port": 14022,
+            "user": "YOUR_RPC_USER",
+            "password": "YOUR_RPC_PASSWORD"
+        }
+    ],
+
+    "p2p": {
+        "enabled": false
+    },
+
+    "mposMode": {
+        "enabled": false
+    }
+}

@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: nomp-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - nomp-network
+
+  nomp:
+    build: .
+    container_name: nomp-odo-pool
+    restart: unless-stopped
+    depends_on:
+      - redis
+    ports:
+      - "3334:3334"   # Stratum port for miners
+      - "8080:8080"   # Web interface
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - nomp-network
+
+networks:
+  nomp-network:
+    driver: bridge
+
+volumes:
+  redis_data:
